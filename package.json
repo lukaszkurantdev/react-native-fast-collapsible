@@ -1,7 +1,7 @@
 {
   "name": "react-native-fast-collapsible",
   "version": "1.1.2",
-  "description": "Pure Javascript library for React Native with super-fast collapsible component using Reanimated v3 API.",
+  "description": "Pure Javascript library for React Native with super-fast collapsible component using Reanimated API.",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
   "types": "lib/typescript/index.d.ts",
@@ -10,37 +10,34 @@
   "files": [
     "src",
     "lib",
-    "android",
-    "ios",
-    "cpp",
-    "*.podspec",
-    "!lib/typescript/example",
-    "!ios/build",
-    "!android/build",
-    "!android/gradle",
-    "!android/gradlew",
-    "!android/gradlew.bat",
-    "!android/local.properties",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
     "!**/.*"
   ],
   "scripts": {
+    "example": "yarn workspace react-native-fast-collapsible-example",
     "test": "jest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "clean": "del-cli lib",
     "prepack": "bob build",
-    "release": "release-it",
-    "example": "yarn --cwd example",
-    "bootstrap": "yarn example && yarn install"
+    "release": "release-it --only-version"
   },
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "web",
+    "expo",
+    "collapsible",
+    "accordion",
+    "reanimated"
   ],
-  "repository": "https://github.com/lukaszkurantdev/react-native-fast-collapsible",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lukaszkurantdev/react-native-fast-collapsible.git"
+  },
   "author": "Lukasz Kurant <contact@lukaszkurant.com> (https://lukaszkurant.com)",
   "license": "MIT",
   "bugs": {
@@ -51,42 +48,53 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^17.0.2",
-    "@evilmartians/lefthook": "^1.5.0",
-    "@react-native-community/eslint-config": "^3.0.2",
-    "@release-it/conventional-changelog": "^5.0.0",
-    "@types/jest": "^28.1.2",
-    "@types/react": "~17.0.21",
-    "@types/react-native": "0.70.0",
-    "commitlint": "^17.0.2",
-    "del-cli": "^5.0.0",
-    "eslint": "^8.4.1",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-prettier": "^4.0.0",
-    "jest": "^28.1.1",
-    "pod-install": "^0.1.0",
-    "prettier": "^2.0.5",
-    "react": "18.2.0",
-    "react-native": "0.72.3",
-    "react-native-builder-bob": "^0.21.3",
-    "react-native-reanimated": "3.3.0",
-    "release-it": "^15.0.0",
-    "typescript": "^5.0.2"
-  },
-  "resolutions": {
-    "@types/react": "17.0.21"
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/compat": "^2.1.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
+    "@jest/globals": "^29.7.0",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/eslint-config": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@release-it/conventional-changelog": "^12.0.2",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/react": "~19.3.0",
+    "commitlint": "^21.3.0",
+    "del-cli": "^8.0.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-ft-flow": "^3.0.11",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^29.7.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-builder-bob": "^0.44.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
+    "release-it": "^21.2.0",
+    "test-renderer": "^1.0.0",
+    "typescript": "~6.0.3"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
     "react-native-reanimated": "*"
   },
-  "engines": {
-    "node": ">= 16.0.0"
-  },
+  "workspaces": [
+    "example"
+  ],
   "packageManager": "yarn@4.4.1",
   "jest": {
-    "preset": "react-native",
+    "preset": "@react-native/jest-preset",
+    "resolver": "react-native-reanimated/jest/resolver",
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-reanimated|react-native-worklets)/)"
+    ],
     "modulePathIgnorePatterns": [
       "<rootDir>/example/node_modules",
       "<rootDir>/lib/"
@@ -110,33 +118,12 @@
     },
     "plugins": {
       "@release-it/conventional-changelog": {
-        "preset": "angular"
+        "preset": {
+          "name": "angular"
+        }
       }
     }
   },
-  "eslintConfig": {
-    "root": true,
-    "extends": [
-      "@react-native-community",
-      "prettier"
-    ],
-    "rules": {
-      "prettier/prettier": [
-        "error",
-        {
-          "quoteProps": "consistent",
-          "singleQuote": true,
-          "tabWidth": 2,
-          "trailingComma": "es5",
-          "useTabs": false
-        }
-      ]
-    }
-  },
-  "eslintIgnore": [
-    "node_modules/",
-    "lib/"
-  ],
   "prettier": {
     "quoteProps": "consistent",
     "singleQuote": true,
@@ -157,5 +144,10 @@
         }
       ]
     ]
+  },
+  "dependenciesMeta": {
+    "lefthook": {
+      "built": true
+    }
   }
 }

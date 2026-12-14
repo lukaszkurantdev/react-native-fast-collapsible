@@ -6,15 +6,22 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-To get started with the project, run `yarn` in the root directory to install the required dependencies for each package:
+This project is a monorepo managed using [Yarn workspaces](https://yarnpkg.com/features/workspaces). It contains the following packages:
+
+- The library package in the root directory.
+- An [Expo](https://expo.dev) example app in the `example/` directory.
+
+Make sure you have the Node.js version from [`.nvmrc`](./.nvmrc) installed, then run `yarn` in the root directory to install the required dependencies for each package:
 
 ```sh
 yarn
 ```
 
-> While it's possible to use [`npm`](https://github.com/npm/cli), the tooling is built around [`yarn`](https://classic.yarnpkg.com/), so you'll have an easier time if you use `yarn` for development.
+> Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development. The correct Yarn version is bundled in the repository (`.yarn/releases`).
 
-While developing, you can run the [example app](/example/) to test your changes. Any changes you make in your library's JavaScript code will be reflected in the example app without a rebuild. If you change any native code, then you'll need to rebuild the example app.
+While developing, you can run the [example app](/example/) to test your changes. The example app uses the library source code directly, so any changes you make in `src/` will be reflected in the example app without a rebuild.
+
+The example app runs in [Expo Go](https://expo.dev/go) on Android and iOS, and in the browser.
 
 To start the packager:
 
@@ -53,7 +60,7 @@ To fix formatting errors, run the following:
 yarn lint --fix
 ```
 
-Remember to add tests for your change if possible. Run the unit tests by:
+Remember to add tests for your change if possible (see `src/__tests__`). Run the unit tests by:
 
 ```sh
 yarn test
@@ -79,7 +86,7 @@ Our pre-commit hooks verify that your commit message matches this format when co
 
 We use [TypeScript](https://www.typescriptlang.org/) for type checking, [ESLint](https://eslint.org/) with [Prettier](https://prettier.io/) for linting and formatting the code, and [Jest](https://jestjs.io/) for testing.
 
-Our pre-commit hooks verify that the linter and tests pass when committing.
+Our pre-commit hooks (managed with [lefthook](https://github.com/evilmartians/lefthook)) verify that the linter and type checks pass when committing.
 
 ### Publishing to npm
 
@@ -95,13 +102,17 @@ yarn release
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn bootstrap`: setup project by installing all dependencies and pods.
+- `yarn`: setup project by installing dependencies.
 - `yarn typecheck`: type-check files with TypeScript.
 - `yarn lint`: lint files with ESLint.
 - `yarn test`: run unit tests with Jest.
+- `yarn prepack`: build the library with [react-native-builder-bob](https://github.com/callstack/react-native-builder-bob).
+- `yarn clean`: remove the build output.
 - `yarn example start`: start the Metro server for the example app.
 - `yarn example android`: run the example app on Android.
 - `yarn example ios`: run the example app on iOS.
+- `yarn example web`: run the example app in the browser.
+- `yarn example build:web`: export the example app for the web.
 
 ### Sending a pull request
 

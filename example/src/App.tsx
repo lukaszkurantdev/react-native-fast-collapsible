@@ -1,24 +1,30 @@
-import React from 'react';
-
-import { SafeAreaView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import SimpleCollapsible from './SimpleCollapsible/SimpleCollapsible';
 import HeadlessCollapsible from './HeadlessCollapsible/HeadlessCollapsible';
 
 export default function App() {
   return (
-    <SafeAreaView>
-      <View style={styles.container}>
-        <SimpleCollapsible />
-        <HeadlessCollapsible />
-      </View>
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.container}>
+          <SimpleCollapsible />
+          <HeadlessCollapsible />
+        </ScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#ffffff',
+  },
   container: {
-    paddingTop: 100,
     padding: 20,
     rowGap: 50,
   },

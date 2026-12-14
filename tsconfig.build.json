@@ -1,5 +1,7 @@
-
 {
   "extends": "./tsconfig",
-  "exclude": ["example"]
+  "compilerOptions": {
+    "rootDir": "./src"
+  },
+  "exclude": ["example", "lib", "**/node_modules", "**/__tests__"]
 }

@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useCollapsible } from '../useCollapsible';
 import Animated from 'react-native-reanimated';
 

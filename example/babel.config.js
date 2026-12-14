@@ -5,6 +5,8 @@ module.exports = function (api) {
   api.cache(true);
 
   return {
+    // babel-preset-expo automatically adds the react-native-worklets plugin
+    // required by Reanimated 4, so it must not be added here manually.
     presets: ['babel-preset-expo'],
     plugins: [
       [
@@ -17,7 +19,6 @@ module.exports = function (api) {
           },
         },
       ],
-      ['react-native-reanimated/plugin'],
     ],
   };
 };
