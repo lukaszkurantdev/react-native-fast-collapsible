@@ -6,7 +6,7 @@ import {
   it,
   jest,
 } from '@jest/globals';
-import { StyleSheet, Text, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { Collapsible } from '../Collapsible/Collapsible';
@@ -106,6 +106,37 @@ describe('Collapsible', () => {
     await advanceTime(DURATION * 2);
     expect(getHeight(getContainer())).toBe(CONTENT_HEIGHT);
   });
+
+  it('keeps the visible part touchable when collapsed with heightOffset', async () => {
+    await renderCollapsible({ isVisible: false, heightOffset: 20 });
+    await advanceTime(DURATION * 2);
+
+    expect(getContainer().props.pointerEvents).toBe('auto');
+  });
+
+  it.each([
+    { heightOffset: 0, pressed: false },
+    { heightOffset: 20, pressed: true },
+  ])(
+    'handles presses when collapsed with heightOffset $heightOffset',
+    async ({ heightOffset, pressed }) => {
+      const onPress = jest.fn();
+
+      await render(
+        <Collapsible isVisible={false} heightOffset={heightOffset}>
+          <Pressable onPress={onPress}>
+            <Text>Option</Text>
+          </Pressable>
+        </Collapsible>
+      );
+
+      await act(async () => {
+        fireEvent.press(screen.getByText('Option'));
+      });
+
+      expect(onPress).toHaveBeenCalledTimes(pressed ? 1 : 0);
+    }
+  );
 
   it('keeps heightOffset visible when collapsed', async () => {
     await renderCollapsible({ isVisible: false, heightOffset: 20 });

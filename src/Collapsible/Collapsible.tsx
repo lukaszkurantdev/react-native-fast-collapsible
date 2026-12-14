@@ -10,14 +10,19 @@ export type CollapsibleProps = CollapsibleConfig & {
 };
 
 export function Collapsible(props: CollapsibleProps) {
-  const { children, isVisible } = props;
+  const { children, isVisible, heightOffset = 0 } = props;
 
   const { animatedStyles, onLayout } = useCollapsible(props);
+
+  // When collapsed with a heightOffset, part of the content stays visible and
+  // must remain interactive. The hidden part is clipped by `overflow: hidden`,
+  // so it doesn't receive touches anyway.
+  const isInteractive = isVisible || heightOffset > 0;
 
   return (
     <Animated.View
       style={[animatedStyles, collapsibleStyles.overflowHidden]}
-      pointerEvents={isVisible ? 'auto' : 'none'}
+      pointerEvents={isInteractive ? 'auto' : 'none'}
     >
       <Animated.View onLayout={onLayout} style={collapsibleStyles.container}>
         {children}

@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import SimpleCollapsible from './SimpleCollapsible/SimpleCollapsible';
 import HeadlessCollapsible from './HeadlessCollapsible/HeadlessCollapsible';
+import OffsetCollapsible from './OffsetCollapsible/OffsetCollapsible';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <ScrollView contentContainerStyle={styles.container}>
           <SimpleCollapsible />
           <HeadlessCollapsible />
+          <OffsetCollapsible />
         </ScrollView>
       </SafeAreaView>
     </SafeAreaProvider>
