@@ -65,6 +65,8 @@ export default function SimpleCollapsible() {
 | **`easing`**       | `Easing`    | Type of animation from Reanimated           | `Easing.linear` |
 | **`children`**     | `ReactNode` | Children to show or hide                    | –               |
 
+When collapsed, the content can't be pressed, unless `heightOffset` is set – then the visible part of the content stays interactive (e.g. to show a few options and reveal the rest after expanding).
+
 ### useCollapsible hook
 
 Headless hook to create your own collapsible components.
@@ -148,6 +150,8 @@ export default function HeadlessCollapsible() {
 | **`height`**         | `SharedValue<number>`                | Reanimated shared value with current height    |
 | **`animatedStyles`** | `AnimatedStyle`                      | Styles of children container                   |
 | **`maxHeight`**      | `number`                             | Children max height                            |
+
+> When using `heightOffset` with the hook, don't disable `pointerEvents` on the collapsed container (as in the example above), otherwise the visible part of the content won't be pressable.
 
 ### Contributing
 
