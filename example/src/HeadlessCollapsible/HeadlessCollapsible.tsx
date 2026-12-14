@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useCollapsible } from 'react-native-fast-collapsible';
@@ -40,10 +40,12 @@ export default function HeadlessCollapsible() {
       </TouchableOpacity>
 
       <Animated.View
-        style={[animatedStyles, styles.overflowHidden]}
-        pointerEvents={isVisible ? 'auto' : 'none'}
+        style={[
+          animatedStyles,
+          styles.overflowHidden,
+          isVisible ? styles.pointerEventsAuto : styles.pointerEventsNone,
+        ]}
       >
-        {/* @ts-ignore */}
         <View onLayout={onLayout} style={styles.collapsibleContainer}>
           <Text>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
@@ -73,6 +75,12 @@ const styles = StyleSheet.create({
   },
   overflowHidden: {
     overflow: 'hidden',
+  },
+  pointerEventsAuto: {
+    pointerEvents: 'auto',
+  },
+  pointerEventsNone: {
+    pointerEvents: 'none',
   },
   collapsibleContainer: {
     position: 'absolute',

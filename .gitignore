@@ -70,3 +70,11 @@ android/keystores/debug.keystore
 lib/
 
 .yarn/cache/
+# Expo example
+example/dist/
+# Native folders are generated with prebuild (CNG)
+example/android/
+example/ios/
+
+# Jest
+coverage/
